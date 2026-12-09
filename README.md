@@ -12,7 +12,7 @@
 ### 安装与启动
 
 ```bash
-npm install        # 安装依赖
+npm ci             # 按 package-lock.json 安装依赖（或 npm install）
 npm run dev        # 开发模式，固定端口 5321；终端会输出本机访问地址
 npm run build      # 生产构建，产物写入 dist/
 npm run preview    # 预览生产构建，端口 5321
