@@ -1,0 +1,5 @@
+
+> clawhunt-2440-sales-contracts@1.0.0 test:json
+> vitest run --reporter=json --outputFile.json=docs/checks/vitest-report.json
+
+JSON report written to /docs/checks/vitest-report.json

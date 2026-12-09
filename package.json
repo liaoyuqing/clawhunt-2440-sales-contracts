@@ -1,0 +1,36 @@
+{
+  "name": "clawhunt-2440-sales-contracts",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "招商合同列表与详情页：签署进度、附件与作废",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --reporter=verbose",
+    "test:json": "vitest run --reporter=json --outputFile.json=docs/checks/vitest-report.json",
+    "typecheck": "tsc --noEmit",
+    "evidence:screenshots": "node scripts/screenshots.mjs",
+    "evidence:states": "node scripts/ac-states.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tdesign-react": "^1.11.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  },
+  "engines": { "node": ">=18" }
+}
