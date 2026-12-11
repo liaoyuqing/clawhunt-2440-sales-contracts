@@ -6,7 +6,7 @@ AC | 状态项 | 期望值 | 实测值 | 证据文件
 AC1 | 详情页金额区可编辑控件数量 | 0 | 0 | evidence/ac1.png;tests/detail.test.tsx
 AC1 | 金额来源标注（报价编号与版本） | 含“金额来自报价 BJ-2026-0031 第 3 版” | 金额来自报价 BJ-2026-0031 第 3 版（审批通过于 2026-12-03 09:41） | evidence/ac1.png
 AC2 | 24 小时内已催签时催签按钮状态 | disabled | disabled | tests/sign-progress.test.tsx;evidence/ac2.png
-AC2 | 下次可催签时间提示 | 24 小时内已催签，下次可催签 YYYY-MM-DD HH:mm | 24 小时内已催签，下次可催签 2026-12-10 21:08 | evidence/ac2.png
+AC2 | 下次可催签时间提示 | 24 小时内已催签，下次可催签 YYYY-MM-DD HH:mm | 24 小时内已催签，下次可催签 2026-12-12 15:38 | evidence/ac2.png
 AC2 | 超过 24 小时的合同催签按钮状态 | enabled | enabled | tests/sign-progress.test.tsx
 AC3 | 顾问视角作废按钮可见 | false | false | evidence/ac3-consultant.png
 AC3 | 主管视角作废按钮可见 | true | true | evidence/ac3-supervisor.png
@@ -20,5 +20,9 @@ LIST | 顾问视角数据范围条数 | 4 | 4 | evidence/list-consultant.png
 LIST | 七种状态标签颜色组合数 | 7 | 7 | evidence/status-tags.png
 LIST | 金额千分位展示 | 583,200.00 与 1,166,400.00 | 583,200.00/1,166,400.00 | evidence/list.png
 DETAIL | 已签约合同详情页状态标签 | 已签约 | 已签约 | evidence/detail-signed.png
-DETAIL | 截图张数 | 9 | 9 | evidence/
-rows=18
+WIZARD | 草稿态「发起签署」后进入的路由 | /sales/contracts/c1002/sign-wizard | /sales/contracts/c1002/sign-wizard | evidence/sign-wizard.png
+WIZARD | 占位画板写明后续工单与对接点 | 含“签署向导占位画板”“S3-SALES-052”“api.startSigning” | 全部命中 | evidence/sign-wizard.png
+WIZARD | 占位页「发送签署邀请」按钮状态 | disabled | disabled | evidence/sign-wizard.png;tests/sign-wizard.test.tsx
+WIZARD | 返回详情后合同状态（未被直接推进） | 草稿 | 草稿 | evidence/sign-wizard.png;tests/sign-wizard.test.tsx
+DETAIL | 截图张数 | 10 | 10 | evidence/
+rows=22

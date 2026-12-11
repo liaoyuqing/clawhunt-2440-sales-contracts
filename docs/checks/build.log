@@ -1,18 +1,18 @@
-
+﻿
 > clawhunt-2440-sales-contracts@1.0.0 build
 > vite build
 
 vite v5.4.21 building for production...
 transforming...
-✓ 3914 modules transformed.
+✓ 3915 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                   0.47 kB │ gzip:   0.35 kB
-dist/assets/index-BBoDUSxy.css  203.14 kB │ gzip:  22.83 kB
-dist/assets/index-BfN-uUny.js   673.53 kB │ gzip: 205.86 kB
+dist/assets/index-C72iEf86.css  204.83 kB │ gzip:  23.09 kB
+dist/assets/index-kwmUDEoY.js   677.65 kB │ gzip: 207.24 kB
 node.exe : 
 At line:1 char:1
-+ & "<本地路径>" "<本地路径> ...
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npm-cli.js ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
@@ -21,5 +21,5 @@ At line:1 char:1
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-m
 anualchunks
+✓ built in 27.38s
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 29.07s

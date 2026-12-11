@@ -304,3 +304,48 @@ button { font-family: inherit; }
   white-space: nowrap;
 }
 .table-panel .t-table__content { overflow-x: auto; }
+
+/* 签署向导占位画板（草稿态「发起签署」的目标路由，正式向导由后续工单承接）。 */
+.sign-wizard { display: flex; flex-direction: column; gap: 16px; }
+.wizard-hero {
+  background: #fff; border: 1px solid var(--ms-border); border-radius: 10px;
+  padding: 20px 22px; display: flex; flex-direction: column; gap: 8px;
+}
+.wizard-hero__badge {
+  align-self: flex-start; font-size: 12px; color: #8a1c17;
+  background: #fef3f2; border: 1px solid #f04438; border-radius: 10px; padding: 2px 10px;
+}
+.wizard-hero__title { margin: 0; font-size: 22px; font-weight: 600; }
+.wizard-hero__meta {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+  color: var(--ms-text-muted); font-size: 13px;
+}
+.wizard-placeholder {
+  background: #fffbf0; border: 1px dashed #f7c56b; border-radius: 10px;
+  padding: 14px 18px; color: #7a4b06; font-size: 13px; line-height: 1.7;
+}
+.wizard-placeholder p { margin: 0 0 8px; }
+.wizard-placeholder p:last-child { margin-bottom: 0; }
+.wizard-grid {
+  margin: 0 0 14px; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px;
+}
+.wizard-field dt { color: var(--ms-text-muted); font-size: 12px; margin-bottom: 6px; }
+.wizard-field dd { margin: 0; font-weight: 500; word-break: break-all; }
+.wizard-signers { list-style: none; margin: 0; padding: 0; border-top: 1px dashed #e2e8f0; }
+.wizard-signers__item {
+  display: flex; gap: 12px; padding: 10px 0;
+  border-bottom: 1px dashed #eef2f7; font-size: 13px;
+}
+.wizard-signers__party { font-weight: 500; }
+.wizard-signers__title { color: var(--ms-text-muted); }
+.wizard-contract-notes { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.8; }
+.wizard-footer {
+  background: #fff; border: 1px solid var(--ms-border); border-radius: 10px;
+  padding: 14px 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.wizard-footer__hint { color: var(--ms-text-muted); font-size: 12px; margin-right: auto; }
+
+@media (max-width: 1080px) {
+  .wizard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

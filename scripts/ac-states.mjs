@@ -87,7 +87,47 @@ row('LIST', '七种状态标签颜色组合数', '7', list.distinctTagStyles, 'e
 const moneyOk = list.bodyText.includes('583,200.00') && list.bodyText.includes('1,166,400.00');
 row('LIST', '金额千分位展示', '583,200.00 与 1,166,400.00', moneyOk ? '583,200.00/1,166,400.00' : '未命中', 'evidence/list.png', moneyOk);
 row('DETAIL', '已签约合同详情页状态标签', '已签约', probe.detailC1003Supervisor.statusTag, 'evidence/detail-signed.png');
-row('DETAIL', '截图张数', '9', probe.screenshots.length, 'evidence/');
+
+const wizard = probe.wizardFromDraft;
+const afterWizard = probe.detailC1002AfterWizard;
+if (!wizard || !afterWizard) {
+  fail('ui-probe.json 缺少签署向导探测数据，请先运行 npm run evidence:screenshots');
+}
+row(
+  'WIZARD',
+  '草稿态「发起签署」后进入的路由',
+  '/sales/contracts/c1002/sign-wizard',
+  wizard.pathname,
+  'evidence/sign-wizard.png',
+);
+const placeholderOk =
+  wizard.present &&
+  wizard.bodyText.includes('签署向导占位画板') &&
+  wizard.bodyText.includes('S3-SALES-052') &&
+  wizard.bodyText.includes('api.startSigning');
+row(
+  'WIZARD',
+  '占位画板写明后续工单与对接点',
+  '含“签署向导占位画板”“S3-SALES-052”“api.startSigning”',
+  placeholderOk ? '全部命中' : '缺失',
+  'evidence/sign-wizard.png',
+  placeholderOk,
+);
+row(
+  'WIZARD',
+  '占位页「发送签署邀请」按钮状态',
+  'disabled',
+  wizard.actionDisabled ? 'disabled' : 'enabled',
+  'evidence/sign-wizard.png;tests/sign-wizard.test.tsx',
+);
+row(
+  'WIZARD',
+  '返回详情后合同状态（未被直接推进）',
+  '草稿',
+  afterWizard.statusTag,
+  'evidence/sign-wizard.png;tests/sign-wizard.test.tsx',
+);
+row('DETAIL', '截图张数', '10', probe.screenshots.length, 'evidence/');
 
 const header = 'AC | 状态项 | 期望值 | 实测值 | 证据文件';
 const body = rows.map((cells) => cells.join(' | ')).join('\n');

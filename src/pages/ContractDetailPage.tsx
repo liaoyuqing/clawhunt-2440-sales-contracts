@@ -16,9 +16,17 @@ interface ContractDetailPageProps {
   role: Role;
   now?: Date;
   onBack: () => void;
+  /** 草稿态「发起签署」的目标：进入签署向导路由，而不是在详情页弹窗里直接改状态。 */
+  onOpenSignWizard?: (contractId: string) => void;
 }
 
-export function ContractDetailPage({ id, role, now: fixedNow, onBack }: ContractDetailPageProps) {
+export function ContractDetailPage({
+  id,
+  role,
+  now: fixedNow,
+  onBack,
+  onOpenSignWizard,
+}: ContractDetailPageProps) {
   const viewer = viewerForRole(role);
   const now = useNow(fixedNow);
   const [contract, setContract] = useState<ContractDetail | null>(null);
@@ -96,10 +104,7 @@ export function ContractDetailPage({ id, role, now: fixedNow, onBack }: Contract
       <ContractActions
         contract={contract}
         role={role}
-        onStart={async (deadline, signerCount) => {
-          await api.startSigning(contract.id, { deadline, signerCount }, viewer);
-          await refresh();
-        }}
+        onOpenSignWizard={(contractId) => onOpenSignWizard?.(contractId)}
         onRevoke={async (reason) => {
           await api.revokeSigning(contract.id, reason, viewer);
           await refresh();

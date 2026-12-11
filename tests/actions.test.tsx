@@ -8,11 +8,22 @@ import { viewerForRole } from '../src/lib/roles';
 
 const FIXED_NOW = new Date('2026-12-10T09:00:00+08:00');
 
-async function renderDetail(id: string, role: Role) {
+async function renderDetail(
+  id: string,
+  role: Role,
+  onOpenSignWizard: (contractId: string) => void = vi.fn(),
+) {
   render(
-    <ContractDetailPage id={id} role={role} onBack={vi.fn()} now={FIXED_NOW} />,
+    <ContractDetailPage
+      id={id}
+      role={role}
+      onBack={vi.fn()}
+      onOpenSignWizard={onOpenSignWizard}
+      now={FIXED_NOW}
+    />,
   );
   await screen.findByTestId('basic-info');
+  return onOpenSignWizard;
 }
 
 function statusTagText(): string | null {
@@ -46,16 +57,17 @@ describe('角色与作废权限', () => {
 });
 
 describe('合同操作', () => {
-  it('[ACTION] 草稿态发起签署后进入签署中', async () => {
+  it('[ACTION] 草稿态「发起签署」进入签署向导且不直接改状态', async () => {
     const user = userEvent.setup();
     const startSpy = vi.spyOn(api, 'startSigning');
-    await renderDetail('c1002', 'consultant');
+    const navigate = vi.fn();
+    await renderDetail('c1002', 'consultant', navigate);
     await user.click(screen.getByRole('button', { name: '发起签署' }));
-    expect(await screen.findByText(/将向 3 位签署方发送签署邀请/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '发送签署邀请' }));
-    await waitFor(() => expect(startSpy).toHaveBeenCalledTimes(1));
-    expect(startSpy.mock.calls[0][0]).toBe('c1002');
-    await waitFor(() => expect(statusTagText()).toBe('签署中'));
+    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(navigate).toHaveBeenCalledWith('c1002');
+    expect(screen.queryByRole('button', { name: '发送签署邀请' })).not.toBeInTheDocument();
+    expect(startSpy).not.toHaveBeenCalled();
+    expect(statusTagText()).toBe('草稿');
   });
 
   it('[ACTION] 撤销签署原因为空时被拦截且不调用接口', async () => {

@@ -150,6 +150,24 @@ const detailProbe = () => {
   };
 };
 
+const wizardProbe = () => {
+  const board = document.querySelector('[data-testid="sign-wizard"]');
+  const action = document.querySelector('[data-testid="wizard-primary-action"]');
+  return {
+    pathname: window.location.pathname,
+    present: board !== null,
+    title: (document.querySelector('[data-testid="wizard-title"]')?.textContent || '').trim(),
+    contractId: (document.querySelector('[data-testid="wizard-contract-id"]')?.textContent || '').trim(),
+    route: (document.querySelector('[data-testid="wizard-route"]')?.textContent || '').trim(),
+    signerCountText: (document.querySelector('[data-testid="wizard-signer-count"]')?.textContent || '').trim(),
+    signers: Array.from(document.querySelectorAll('[data-testid="wizard-signer"]')).map((node) => (node.textContent || '').replace(/\s+/g, ' ').trim()),
+    statusTag: (document.querySelector('.status-tag')?.textContent || '').trim(),
+    actionLabel: action ? (action.textContent || '').trim() : null,
+    actionDisabled: action ? (action.hasAttribute('disabled') || action.className.includes('t-is-disabled')) : null,
+    bodyText: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 1600),
+  };
+};
+
 async function main() {
   await mkdir(evidenceDir, { recursive: true });
   await mkdir(checksDir, { recursive: true });
@@ -206,6 +224,14 @@ async function main() {
     probe.routes.detailDraft = await open(page, '/sales/contracts/c1002', 'supervisor');
     await page.locator('[data-testid="basic-info"]').waitFor({ state: 'visible', timeout: 20000 });
     probe.detailC1002Supervisor = await page.evaluate(detailProbe);
+    // 草稿态点击「发起签署」→ 签署向导占位路由；截图后再返回详情，确认状态没有被直接推进。
+    await page.getByRole('button', { name: '发起签署' }).click();
+    await page.locator('[data-testid="sign-wizard"]').waitFor({ state: 'visible', timeout: 20000 });
+    probe.wizardFromDraft = await page.evaluate(wizardProbe);
+    await capture(page, 'sign-wizard.png', null);
+    await page.goBack();
+    await page.locator('[data-testid="basic-info"]').waitFor({ state: 'visible', timeout: 20000 });
+    probe.detailC1002AfterWizard = await page.evaluate(detailProbe);
     await page.close();
 
     page = await makePage(browser, desktop);
@@ -242,6 +268,8 @@ async function main() {
     console.log(`ac3.consultantButtons=${JSON.stringify(probe.detailC1001Consultant.actionButtons)}`);
     console.log(`ac4.banner=${JSON.stringify(probe.detailC1001Supervisor.banner)}`);
     console.log(`ac4.draftBanner=${JSON.stringify(probe.detailC1002Supervisor.banner)}`);
+    console.log(`wizard.path=${probe.wizardFromDraft.pathname} title=${probe.wizardFromDraft.title} actionDisabled=${probe.wizardFromDraft.actionDisabled} signers=${probe.wizardFromDraft.signers.length}`);
+    console.log(`wizard.afterBackStatus=${probe.detailC1002AfterWizard.statusTag}`);
     console.log(`consoleErrors=${consoleErrors.length}`);
     if (consoleErrors.length > 0) {
       console.error(JSON.stringify(consoleErrors, null, 2));

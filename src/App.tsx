@@ -3,7 +3,8 @@ import type { Role } from './api/types';
 import { RoleSwitcher } from './components/RoleSwitcher';
 import { ContractDetailPage } from './pages/ContractDetailPage';
 import { ContractListPage } from './pages/ContractListPage';
-import { detailPath, listPath, parseRoute } from './lib/router';
+import { SignWizardPage } from './pages/SignWizardPage';
+import { detailPath, listPath, parseRoute, signWizardPath } from './lib/router';
 import type { Route } from './lib/router';
 
 const ROLE_STORAGE_KEY = 'clawhunt-2440-role';
@@ -66,15 +67,15 @@ export default function App() {
       </header>
       <main className="app-main">
         {route.name === 'list' ? (
-          <ContractListPage
-            role={role}
-            onOpenContract={(id) => navigate(detailPath(id))}
-          />
+          <ContractListPage role={role} onOpenContract={(id) => navigate(detailPath(id))} />
+        ) : route.name === 'signWizard' ? (
+          <SignWizardPage id={route.id} role={role} onBack={() => navigate(detailPath(route.id))} />
         ) : (
           <ContractDetailPage
             id={route.id}
             role={role}
             onBack={() => navigate(listPath())}
+            onOpenSignWizard={(id) => navigate(signWizardPath(id))}
           />
         )}
       </main>

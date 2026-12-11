@@ -1,38 +1,36 @@
 import { useState } from 'react';
-import { Button, Dialog } from 'tdesign-react';
+import { Button } from 'tdesign-react';
 import type { ContractDetail, Role } from '../../api/types';
-import { formatDate } from '../../lib/format';
 import { canVoidContract, VOIDABLE_STATUSES } from '../../lib/roles';
 import { ReasonDialog } from './ReasonDialog';
 
 interface ContractActionsProps {
   contract: ContractDetail;
   role: Role;
-  onStart: (deadline: string, signerCount: number) => void | Promise<void>;
+  /** 草稿态「发起签署」只做路由跳转；状态推进由签署向导（后续工单）在提交时完成。 */
+  onOpenSignWizard: (contractId: string) => void;
   onRevoke: (reason: string) => void | Promise<void>;
   onVoid: (reason: string) => void | Promise<void>;
 }
 
-type DialogKind = 'start' | 'revoke' | 'void' | null;
+type DialogKind = 'revoke' | 'void' | null;
 
-function defaultDeadline(): Date {
-  const date = new Date();
-  date.setDate(date.getDate() + 3);
-  date.setHours(23, 59, 0, 0);
-  return date;
-}
-
-export function ContractActions({ contract, role, onStart, onRevoke, onVoid }: ContractActionsProps) {
+export function ContractActions({
+  contract,
+  role,
+  onOpenSignWizard,
+  onRevoke,
+  onVoid,
+}: ContractActionsProps) {
   const [dialog, setDialog] = useState<DialogKind>(null);
   const canVoid = canVoidContract(role);
   const voidable = canVoid && (VOIDABLE_STATUSES as readonly string[]).includes(contract.status);
-  const deadline = defaultDeadline();
 
   return (
     <div className="detail-actions-bar" data-testid="detail-actions">
       <span className="detail-actions-bar__label">合同操作</span>
       {contract.status === 'draft' ? (
-        <Button theme="primary" onClick={() => setDialog('start')}>
+        <Button theme="primary" onClick={() => onOpenSignWizard(contract.id)}>
           发起签署
         </Button>
       ) : null}
@@ -54,27 +52,6 @@ export function ContractActions({ contract, role, onStart, onRevoke, onVoid }: C
       {canVoid && !voidable && contract.status === 'voided' ? (
         <span className="detail-actions-bar__hint">该合同已作废，不可重复操作</span>
       ) : null}
-
-      <Dialog
-        visible={dialog === 'start'}
-        header="发起签署"
-        width={520}
-        confirmBtn="发送签署邀请"
-        cancelBtn="取消"
-        onClose={() => setDialog(null)}
-        onConfirm={() => {
-          onStart(deadline.toISOString(), contract.signers.length);
-          setDialog(null);
-        }}
-      >
-        <p className="dialog-note">
-          将向 {contract.signers.length} 位签署方发送签署邀请，截止日期为{' '}
-          {formatDate(deadline)} 23:59。
-        </p>
-        <p className="dialog-note">
-          发起后可在签署进度中查看每位签署方的状态与时间，并在 24 小时窗口内催签一次。
-        </p>
-      </Dialog>
 
       <ReasonDialog
         visible={dialog === 'revoke'}

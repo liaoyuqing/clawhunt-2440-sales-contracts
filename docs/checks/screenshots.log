@@ -2,23 +2,26 @@
 > clawhunt-2440-sales-contracts@1.0.0 evidence:screenshots
 > node scripts/screenshots.mjs
 
-screenshots=9
-shot evidence/list.png bytes=95883 selector=null
-shot evidence/status-tags.png bytes=69759 selector=.t-table
-shot evidence/list-consultant.png bytes=58468 selector=null
-shot evidence/ac4.png bytes=79383 selector=viewport-top
-shot evidence/ac1.png bytes=31087 selector=[data-testid="basic-info"]
-shot evidence/ac2.png bytes=27778 selector=[data-testid="sign-progress"]
+screenshots=10
+shot evidence/list.png bytes=95851 selector=null
+shot evidence/status-tags.png bytes=69728 selector=.t-table
+shot evidence/list-consultant.png bytes=58548 selector=null
+shot evidence/ac4.png bytes=79119 selector=viewport-top
+shot evidence/ac1.png bytes=30860 selector=[data-testid="basic-info"]
+shot evidence/ac2.png bytes=27653 selector=[data-testid="sign-progress"]
 shot evidence/ac3-supervisor.png bytes=3499 selector=[data-testid="detail-actions"]
 shot evidence/ac3-consultant.png bytes=5321 selector=[data-testid="detail-actions"]
-shot evidence/detail-signed.png bytes=110873 selector=null
+shot evidence/sign-wizard.png bytes=110232 selector=null
+shot evidence/detail-signed.png bytes=111149 selector=null
 list.supervisor.headers=9 rows=10 tags=10 distinct=7
 list.consultant.headers=8 rows=4
 ac1.editableInCard=0 quote=金额来自报价 BJ-2026-0031 第 3 版（审批通过于 2026-12-03 09:41）
-ac2.urge.disabled=true next=24 小时内已催签，下次可催签 2026-12-10 21:08
+ac2.urge.disabled=true next=24 小时内已催签，下次可催签 2026-12-12 15:38
 ac2.urgeUrgeable.disabled=false
 ac3.supervisorButtons=["撤销签署","作废"]
 ac3.consultantButtons=["撤销签署"]
 ac4.banner={"text":"需人工复核该合同命中人工复核规则（报价版本调整且免租期超出标准），签署、撤销与作废需复核通过后执行。","backgroundColor":"rgb(254, 243, 242)","borderColor":"rgb(240, 68, 56)"}
 ac4.draftBanner=null
+wizard.path=/sales/contracts/c1002/sign-wizard title=发起签署 · 签署向导 actionDisabled=true signers=3
+wizard.afterBackStatus=草稿
 consoleErrors=0
