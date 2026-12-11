@@ -19,11 +19,18 @@ export function listPath(): string {
   return '/sales/contracts';
 }
 
+const SAFE_INTERNAL_PATH = /^\/sales\/contracts(\/[^/?#]+(\/sign-wizard)?)?\/?$/;
+
+/** 仅允许本应用内部的合同路由；外部 URL、协议跳转、查询串与哈希一律拒绝。 */
+export function isSafeInternalPath(to: string): boolean {
+  return SAFE_INTERNAL_PATH.test(to);
+}
+
 export function detailPath(id: string): string {
-  return `/sales/contracts/${id}`;
+  return `/sales/contracts/${encodeURIComponent(id)}`;
 }
 
 /** 草稿态「发起签署」进入的签署向导路由；向导本体由后续工单承接，本单以占位画板呈现。 */
 export function signWizardPath(id: string): string {
-  return `/sales/contracts/${id}/sign-wizard`;
+  return `/sales/contracts/${encodeURIComponent(id)}/sign-wizard`;
 }

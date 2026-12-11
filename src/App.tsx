@@ -4,7 +4,13 @@ import { RoleSwitcher } from './components/RoleSwitcher';
 import { ContractDetailPage } from './pages/ContractDetailPage';
 import { ContractListPage } from './pages/ContractListPage';
 import { SignWizardPage } from './pages/SignWizardPage';
-import { detailPath, listPath, parseRoute, signWizardPath } from './lib/router';
+import {
+  detailPath,
+  isSafeInternalPath,
+  listPath,
+  parseRoute,
+  signWizardPath,
+} from './lib/router';
 import type { Route } from './lib/router';
 
 const ROLE_STORAGE_KEY = 'clawhunt-2440-role';
@@ -32,7 +38,9 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((to: string) => {
-    window.history.pushState({}, '', to);
+    // 只接受应用内部路径，非法/外域目标一律回退列表页；始终同源 pushState，不使用 location.assign/replace。
+    const target = isSafeInternalPath(to) ? to : listPath();
+    window.history.pushState({}, '', target);
     setRoute(parseRoute(window.location.pathname));
   }, []);
 

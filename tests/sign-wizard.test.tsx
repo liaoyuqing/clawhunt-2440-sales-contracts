@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
 import { api } from '../src/api/client';
-import { parseRoute, signWizardPath } from '../src/lib/router';
+import { detailPath, isSafeInternalPath, parseRoute, signWizardPath } from '../src/lib/router';
 import { viewerForRole } from '../src/lib/roles';
 import { SignWizardPage } from '../src/pages/SignWizardPage';
 
@@ -16,6 +16,18 @@ describe('签署向导占位页', () => {
     expect(signWizardPath('c1002')).toBe('/sales/contracts/c1002/sign-wizard');
     // 详情路由不能被向导路由抢占。
     expect(parseRoute('/sales/contracts/c1002')).toEqual({ name: 'detail', id: 'c1002' });
+  });
+
+  it('[WIZARD] 内部路径白名单允许合同路由并拒绝外部/协议跳转', () => {
+    expect(isSafeInternalPath('/sales/contracts/c1002/sign-wizard')).toBe(true);
+    expect(isSafeInternalPath('/sales/contracts/c1002')).toBe(true);
+    expect(isSafeInternalPath('/sales/contracts')).toBe(true);
+    expect(isSafeInternalPath('https://attacker.com/login')).toBe(false);
+    expect(isSafeInternalPath('//attacker.com')).toBe(false);
+    expect(isSafeInternalPath('/\\attacker.com')).toBe(false);
+    expect(isSafeInternalPath('javascript:alert(1)')).toBe(false);
+    expect(detailPath('c 1/2')).toBe('/sales/contracts/c%201%2F2');
+    expect(isSafeInternalPath(detailPath('c 1/2'))).toBe(true);
   });
 
   it('[WIZARD] 占位画板展示合同、签署方与对接点，且不推进状态', async () => {
@@ -42,6 +54,7 @@ describe('签署向导占位页', () => {
   });
 
   it('[WIZARD] 草稿态点击「发起签署」进入向导路由且合同仍为草稿', async () => {
+    const originBefore = window.location.origin;
     window.history.pushState({}, '', '/sales/contracts/c1002?role=supervisor');
     const user = userEvent.setup();
     render(<App />);
@@ -51,6 +64,7 @@ describe('签署向导占位页', () => {
     await user.click(screen.getByRole('button', { name: '发起签署' }));
     const wizard = await screen.findByTestId('sign-wizard');
     expect(window.location.pathname).toBe('/sales/contracts/c1002/sign-wizard');
+    expect(window.location.origin).toBe(originBefore);
     expect(wizard).toHaveTextContent('签署向导占位画板');
 
     const contract = await api.getContract('c1002', viewerForRole('supervisor'));
