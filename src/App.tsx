@@ -38,7 +38,7 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((to: string) => {
-    // 只接受应用内部路径，非法/外域目标一律回退列表页；始终同源 pushState，不使用 location.assign/replace。
+    // 只接受应用内部路径，非法/外域目标一律回退列表页；始终同源 pushState，不做任何 location 跳转。
     const target = isSafeInternalPath(to) ? to : listPath();
     window.history.pushState({}, '', target);
     setRoute(parseRoute(window.location.pathname));
