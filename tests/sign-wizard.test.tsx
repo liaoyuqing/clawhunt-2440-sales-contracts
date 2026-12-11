@@ -26,8 +26,29 @@ describe('签署向导占位页', () => {
     expect(isSafeInternalPath('//attacker.com')).toBe(false);
     expect(isSafeInternalPath('/\\attacker.com')).toBe(false);
     expect(isSafeInternalPath('javascript:alert(1)')).toBe(false);
-    expect(detailPath('c 1/2')).toBe('/sales/contracts/c%201%2F2');
-    expect(isSafeInternalPath(detailPath('c 1/2'))).toBe(true);
+    expect(detailPath('c 1')).toBe('/sales/contracts/c%201');
+    expect(isSafeInternalPath(detailPath('c 1'))).toBe(true);
+    expect(isSafeInternalPath(detailPath('c/1'))).toBe(false);
+  });
+
+  it('[WIZARD] 路径白名单拒绝编码斜杠、点段、反斜杠与双编码', () => {
+    const blocked = [
+      '/sales/contracts/c%2F1002',
+      '/sales/contracts/..%2F..%2Fetc',
+      '/sales/contracts/%2e%2e/',
+      '/sales/contracts/c%5C1002',
+      '/sales/contracts/c1002%23',
+      '/sales/contracts/%252e%252e/',
+    ];
+    for (const path of blocked) {
+      expect(isSafeInternalPath(path)).toBe(false);
+    }
+    expect(isSafeInternalPath('/sales/contracts/c1002')).toBe(true);
+    expect(isSafeInternalPath('/sales/contracts/c-1002_x')).toBe(true);
+    expect(isSafeInternalPath('/sales/contracts/c1002/sign-wizard')).toBe(true);
+    expect(isSafeInternalPath('sales/contracts/c1002')).toBe(false);
+    expect(isSafeInternalPath(42 as unknown as string)).toBe(false);
+    expect(isSafeInternalPath(null as unknown as string)).toBe(false);
   });
 
   it('[WIZARD] 占位画板展示合同、签署方与对接点，且不推进状态', async () => {

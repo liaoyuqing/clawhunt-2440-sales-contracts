@@ -20,9 +20,14 @@ export function listPath(): string {
 }
 
 const SAFE_INTERNAL_PATH = /^\/sales\/contracts(\/[^/?#]+(\/sign-wizard)?)?\/?$/;
+const ENCODED_BYPASS = ['%2e', '%2f', '%5c', '%00', '%3f', '%23', '%252e', '%252f'];
 
 /** 仅允许本应用内部的合同路由；外部 URL、协议跳转、查询串与哈希一律拒绝。 */
 export function isSafeInternalPath(to: string): boolean {
+  if (typeof to !== 'string' || !to.startsWith('/')) return false;
+  if (to.includes('\\') || to.includes('//') || to.includes('..') || to.includes('#')) return false;
+  const lower = to.toLowerCase();
+  if (ENCODED_BYPASS.some((seq) => lower.includes(seq))) return false;
   return SAFE_INTERNAL_PATH.test(to);
 }
 
