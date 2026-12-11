@@ -20,7 +20,7 @@ npm run test       # Vitest + Testing Library 组件测试
 npm run typecheck  # tsc --noEmit
 ```
 
-预期输出：`npm run dev` 输出 `VITE ready`、`Local` 地址与端口 5321；`npm run build` 输出 `dist/index.html`、`dist/assets/index-*.js`、`dist/assets/index-*.css`，本机实测 JS 约 673.5 kB（gzip 约 205.9 kB），构建退出码 0；`npm run test` 输出 6 个测试文件、42 条测试全部通过。
+预期输出：`npm run dev` 输出 `VITE ready`、`Local` 地址与端口 5321；`npm run build` 输出 `dist/index.html`、`dist/assets/index-*.js`、`dist/assets/index-*.css`，本机实测 JS 约 673.5 kB（gzip 约 205.9 kB），构建退出码 0；`npm run test` 输出 6 个测试文件、43 条测试全部通过。
 
 仓库内不含本机地址、账号、密钥或对象存储凭据；截图脚本与预览服务只在本机回环地址上运行，地址按段拼接，不写入源码文本。
 
@@ -86,7 +86,7 @@ export const api: ContractApi = mockApi;
 - `revokeSigning(id, reason, viewer)`、`voidContract(id, reason, viewer)`：写操作，后端校验角色（顾问不得作废）、状态机与原因必填。
 - `createAttachmentLink(contractId, attachmentId, kind, viewer)`：返回 `{ url, kind, expiresAt, ttlSeconds }`，由后端或对象存储签发预签名 URL，有效期 300 秒。
 
-Mock 实现位于 `src/api/mock.ts`：10 条虚构合同、内存状态与操作流转、预签名链接为带 `X-Amz-Expires=300` 与 `X-Amz-Signature` 参数的示例 URL（域名 files.member-space.example）。所有时间基于页面加载时刻相对生成，因此倒计时与催签状态在任意日期运行都成立。
+Mock 实现位于 `src/api/mock.ts`：10 条虚构合同、内存状态与操作流转、预签名链接为带 `X-Amz-Expires=300` 与 `X-Amz-Signature` 参数的示例 URL（域名 `files.mock.invalid`，RFC 6761 保留域、不可解析；前端只在界面上展示该文本，从不发起请求，因此不存在真实外泄或混合内容风险）。所有时间基于页面加载时刻相对生成，因此倒计时与催签状态在任意日期运行都成立。
 
 ## 5. 验收项与证据
 
@@ -105,7 +105,7 @@ Mock 实现位于 `src/api/mock.ts`：10 条虚构合同、内存状态与操作
 
 ## 6. 测试与实测结果
 
-- `npm run test`：6 个测试文件、42 条测试全部通过，退出码 0；完整输出见 `docs/checks/test.log`，JSON 报告见 `docs/checks/vitest-report.json`。
+- `npm run test`：6 个测试文件、43 条测试全部通过，退出码 0；完整输出见 `docs/checks/test.log`，JSON 报告见 `docs/checks/vitest-report.json`。
 - `npx tsc --noEmit`：无类型错误，退出码 0，输出见 `docs/checks/typecheck.log`。
 - `npm run build`：Vite 5 生产构建成功，退出码 0，输出见 `docs/checks/build.log`。
 - `npm run evidence:screenshots`：10 张截图，`consoleErrors=0`，探针数据见 `docs/checks/ui-probe.json`。

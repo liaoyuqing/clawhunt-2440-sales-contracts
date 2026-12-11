@@ -45,6 +45,16 @@ describe('合同附件', () => {
     expect(screen.getByText(/300 秒内有效/)).toBeInTheDocument();
   });
 
+  it('[ATT] 预签名链接使用 https 与 RFC 6761 保留域 .invalid（不可解析）', async () => {
+    const user = userEvent.setup();
+    const section = await renderDetailWithAttachments();
+    await user.click(within(section).getAllByRole('button', { name: '预览' })[0]);
+    const link = await screen.findByTestId('presigned-url');
+    const parsed = new URL((link.textContent ?? '').trim());
+    expect(parsed.protocol).toBe('https:');
+    expect(parsed.hostname.endsWith('.invalid')).toBe(true);
+  });
+
   it('[ATT] 点击下载生成下载预签名链接', async () => {
     const user = userEvent.setup();
     const section = await renderDetailWithAttachments();

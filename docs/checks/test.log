@@ -8,48 +8,49 @@
  ✓ tests/sign-progress.test.tsx > 签署进度与催签窗口 > [AC2] 23 小时内已催签时按钮禁用并显示下次可催签时间
  ✓ tests/sign-progress.test.tsx > 签署进度与催签窗口 > [AC2] 恰好 24 小时仍按已催签处理为禁用
  ✓ tests/sign-wizard.test.tsx > 签署向导占位页 > [WIZARD] 路由解析识别 /sales/contracts/:id/sign-wizard
- ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [AC1] 详情页金额区域没有可编辑控件
- ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [AC1] 金额区域显示来源报价编号与版本
  ✓ tests/attachments.test.tsx > 合同附件 > [ATT] 合同 PDF、已签署 PDF、报价审批记录、对外报价单四类全部渲染
- ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [DETAIL] 基本信息 11 个字段全部只读展示
- ✓ tests/attachments.test.tsx > 合同附件 > [ATT] visibility 分别显示内部归档与签署文件标记
+ ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [AC1] 详情页金额区域没有可编辑控件
  ✓ tests/sign-progress.test.tsx > 签署进度与催签窗口 > [AC2] 25 小时前催签过时按钮恢复可用
  ✓ tests/sign-progress.test.tsx > 签署进度与催签窗口 > [SIGN] 从未催签时按钮可用并提示可发起催签
  ✓ tests/sign-progress.test.tsx > 签署进度与催签窗口 > [SIGN] 三个签署方各显示状态与时间
  ✓ tests/sign-progress.test.tsx > 签署进度与催签窗口 > [SIGN] 截止倒计时按剩余时间显示
  ✓ tests/sign-progress.test.tsx > 签署进度与催签窗口 > [SIGN] 超过截止时间时显示已超时
  ✓ tests/sign-progress.test.tsx > 倒计时时钟 > [SIGN] useNow 每秒刷新驱动倒计时递减
+ ✓ tests/attachments.test.tsx > 合同附件 > [ATT] visibility 分别显示内部归档与签署文件标记
+ ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [AC1] 金额区域显示来源报价编号与版本
+ ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [DETAIL] 基本信息 11 个字段全部只读展示
  ✓ tests/actions.test.tsx > 角色与作废权限 > [AC3] 顾问视角没有作废按钮
+ ✓ tests/sign-wizard.test.tsx > 签署向导占位页 > [WIZARD] 占位画板展示合同、签署方与对接点，且不推进状态
  ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [AC4] needs_manual_review=true 时顶部出现红色提示条
  ✓ tests/actions.test.tsx > 角色与作废权限 > [AC3] 主管视角有作废按钮
  ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [AC4] needs_manual_review=false 时不出现提示条
- ✓ tests/sign-wizard.test.tsx > 签署向导占位页 > [WIZARD] 占位画板展示合同、签署方与对接点，且不推进状态
- ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [DETAIL] 合同不存在时给出提示并可返回列表
  ✓ tests/actions.test.tsx > 角色与作废权限 > [AC3] 会所负责人视角同样有作废按钮
  ✓ tests/actions.test.tsx > 角色与作废权限 > [AC3] 顾问直接调用作废接口会被后端拒绝
- ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 主管视角渲染 9 列表头且文字与工单一致 530ms
+ ✓ tests/detail.test.tsx > 合同详情页 - 基本信息与人工复核提示 > [DETAIL] 合同不存在时给出提示并可返回列表
+ ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 主管视角渲染 9 列表头且文字与工单一致 549ms
  ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 草稿态「发起签署」进入签署向导且不直接改状态
- ✓ tests/attachments.test.tsx > 合同附件 > [ATT] 点击预览生成 300 秒有效的预签名链接 451ms
+ ✓ tests/attachments.test.tsx > 合同附件 > [ATT] 点击预览生成 300 秒有效的预签名链接 452ms
  ✓ tests/sign-wizard.test.tsx > 签署向导占位页 > [WIZARD] 草稿态点击「发起签署」进入向导路由且合同仍为草稿
  ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 顾问视角只有 8 列（负责人列为主管视角专属）
  ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 七种状态各用一种不同颜色标签
+ ✓ tests/attachments.test.tsx > 合同附件 > [ATT] 预签名链接使用 https 与 RFC 6761 保留域 .invalid（不可解析）
  ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 撤销签署原因为空时被拦截且不调用接口
  ✓ tests/attachments.test.tsx > 合同附件 > [ATT] 点击下载生成下载预签名链接
- ✓ tests/attachments.test.tsx > 合同附件 > [ATT] 每个附件行都提供预览与下载入口
  ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 状态筛选只保留签署中合同
+ ✓ tests/attachments.test.tsx > 合同附件 > [ATT] 每个附件行都提供预览与下载入口
  ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 起租月份筛选命中 2026-03 的两份合同
- ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 填写撤销原因后合同变为已撤销 582ms
+ ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 填写撤销原因后合同变为已撤销 605ms
  ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 关键词筛选命中企业名
- ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 状态与关键词同时生效时取交集
+ ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 状态与关键词同时生效时取交集 332ms
  ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 顾问只看到本人线索下的合同，主管看到全部
  ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 金额按分转千分位字符串展示
- ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 作废需要原因，且下一步进入二次确认 492ms
+ ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 作废需要原因，且下一步进入二次确认 536ms
  ✓ tests/list.test.tsx > 招商合同列表 > [LIST] 点击合同编号进入详情
- ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 二次确认取消时不发出作废请求 364ms
- ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 二次确认后合同变为已作废 439ms
+ ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 二次确认取消时不发出作废请求 377ms
+ ✓ tests/actions.test.tsx > 合同操作 > [ACTION] 二次确认后合同变为已作废 470ms
 
  Test Files  6 passed (6)
-      Tests  42 passed (42)
-   Start at  19:04:04
-   Duration  31.47s (transform 9.92s, setup 4.13s, collect 123.65s, tests 7.02s, environment 11.99s, prepare 1.40s)
+      Tests  43 passed (43)
+   Start at  19:20:51
+   Duration  52.56s (transform 14.99s, setup 13.38s, collect 230.81s, tests 7.19s, environment 15.09s, prepare 7.49s)
 

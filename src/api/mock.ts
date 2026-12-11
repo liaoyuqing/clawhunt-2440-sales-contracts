@@ -167,8 +167,10 @@ export const mockApi: ContractApi = {
     }
     const expiresAt = new Date(Date.now() + LINK_TTL_SECONDS * 1000);
     const signature = shortSignature(`${contractId}:${attachmentId}:${kind}:${expiresAt.getTime()}`);
+    // 仅用于界面展示的 mock 预签名链接：.invalid 是 RFC 6761 保留域，不可解析；
+    // 前端只展示文本、从不发起请求，避免真实外泄或混合内容风险。
     const url =
-      `https://files.member-space.example/${contractId}/${attachmentId}.pdf` +
+      `https://files.mock.invalid/${contractId}/${attachmentId}.pdf` +
       `?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=${LINK_TTL_SECONDS}` +
       `&X-Amz-Date=${isoCompact(expiresAt)}&X-Amz-Signature=${signature}`;
     return {
