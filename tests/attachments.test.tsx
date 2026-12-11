@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ContractDetailPage } from '../src/pages/ContractDetailPage';
@@ -62,6 +62,24 @@ describe('合同附件', () => {
     const url = await screen.findByTestId('presigned-url');
     expect(screen.getByText('下载链接')).toBeInTheDocument();
     expect(url.textContent).toContain('c1001-att-contract.pdf');
+  });
+
+  it('[ATT] 连续两次预览同一附件得到不同的随机签名', async () => {
+    const user = userEvent.setup();
+    const section = await renderDetailWithAttachments();
+    const firstPreview = within(section).getAllByRole('button', { name: '预览' })[0];
+    await user.click(firstPreview);
+    const firstLink = (await screen.findByTestId('presigned-url')).textContent ?? '';
+    await user.click(screen.getByRole('button', { name: '关闭' }));
+    await waitFor(() => expect(screen.queryByTestId('presigned-url')).not.toBeInTheDocument());
+
+    await user.click(within(section).getAllByRole('button', { name: '预览' })[0]);
+    const secondLink = (await screen.findByTestId('presigned-url')).textContent ?? '';
+    const firstSignature = new URL(firstLink.trim()).searchParams.get('X-Amz-Signature');
+    const secondSignature = new URL(secondLink.trim()).searchParams.get('X-Amz-Signature');
+    expect(firstSignature).toBeTruthy();
+    expect(secondSignature).toBeTruthy();
+    expect(firstSignature).not.toBe(secondSignature);
   });
 
   it('[ATT] 每个附件行都提供预览与下载入口', async () => {

@@ -76,12 +76,20 @@ function isoCompact(date: Date): string {
   return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 }
 
-function shortSignature(seed: string): string {
-  let hash = 0;
-  for (let i = 0; i < seed.length; i += 1) {
-    hash = (hash * 31 + seed.charCodeAt(i)) % 16 ** 7;
+function randomSignature(): string {
+  const cryptoObj = globalThis.crypto;
+  if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
+    const bytes = new Uint8Array(16);
+    cryptoObj.getRandomValues(bytes);
+    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
   }
-  return hash.toString(16).padStart(7, '0');
+  let fallback = '';
+  while (fallback.length < 32) {
+    fallback += Math.floor(Math.random() * 0x100000000)
+      .toString(16)
+      .padStart(8, '0');
+  }
+  return fallback.slice(0, 32);
 }
 
 export const mockApi: ContractApi = {
@@ -166,7 +174,9 @@ export const mockApi: ContractApi = {
       throw new Error(`ATTACHMENT_NOT_FOUND: ${attachmentId}`);
     }
     const expiresAt = new Date(Date.now() + LINK_TTL_SECONDS * 1000);
-    const signature = shortSignature(`${contractId}:${attachmentId}:${kind}:${expiresAt.getTime()}`);
+    // 签名每次调用随机生成（32 位十六进制，crypto 不可用时回退 Math.random），
+    // 不落库、不可复用或推断；保留 X-Amz-* 参数与 300 秒 TTL 以维持链接契约形状。
+    const signature = randomSignature();
     // 仅用于界面展示的 mock 预签名链接：.invalid 是 RFC 6761 保留域，不可解析；
     // 前端只展示文本、从不发起请求，避免真实外泄或混合内容风险。
     const url =
